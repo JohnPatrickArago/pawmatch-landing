@@ -1,251 +1,209 @@
 import Image from "next/image";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, ClipboardCheck, Heart, Inbox, LayoutList, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
+import { AdoptionProcess } from "./components/AdoptionProcess";
+import { HeroAndGallery } from "./components/HeroAndGallery";
+import { Logo, Nav } from "./components/Nav";
+import { Reveal } from "./components/Reveal";
+import { ShelterInbox } from "./components/ShelterInbox";
 
-const galleryPets = [
-  {
-    src: "/pet-1.jpg",
-    name: "Rex",
-    age: "4 months",
-    className: "sm:row-span-2",
-  },
-  {
-    src: "/pet-2.jpg",
-    name: "Luna",
-    age: "3 years",
-    className: "",
-  },
-  {
-    src: "/pet-3.jpg",
-    name: "Biscuit",
-    age: "1 year",
-    className: "",
-  },
-  {
-    src: "/pet-4.jpg",
-    name: "Max & Miso",
-    age: "2 years",
-    className: "sm:col-span-2",
-  },
-  {
-    src: "/pet-5.jpg",
-    name: "Koda",
-    age: "5 years",
-    className: "",
-  },
-];
+const wrap = "mx-auto max-w-6xl px-5 sm:px-6";
+const h2 = "font-display text-[clamp(2rem,4.5vw,3rem)] font-bold leading-[1.05] tracking-[-0.02em]";
 
 const benefits = [
   {
-    title: "Verified Shelters",
-    description:
-      "Every listing comes from a real, verified shelter or rescue.",
+    icon: ShieldCheck,
+    title: "Verified shelters only",
+    description: "Every listing comes from a real shelter or rescue we’ve checked, so you know who you’re talking to.",
   },
   {
-    title: "Direct Messaging",
-    description:
-      "Talk to the shelter directly instead of waiting on hold.",
+    icon: MessageCircle,
+    title: "Message them directly",
+    description: "Ask questions right on the pet’s page instead of calling and waiting on hold.",
   },
   {
-    title: "Ready-to-Adopt Checklist",
-    description:
-      "A simple guide so you're ready before you bring your pet home.",
+    icon: ClipboardCheck,
+    title: "A ready-to-adopt checklist",
+    description: "Know what to prepare before you visit, from documents to a quiet corner at home.",
+  },
+  {
+    icon: Heart,
+    title: "Save and compare",
+    description: "Heart the pets you like and come back to them when you’re ready to decide.",
   },
 ];
 
-const steps = [
-  { label: "Browse" },
-  { label: "Message" },
-  { label: "Adopt" },
+const shelterPoints = [
+  { icon: LayoutList, title: "List pets in minutes", body: "Add photos, a short story and their needs. Update or mark them adopted anytime." },
+  { icon: Inbox, title: "One inbox for every adopter", body: "Questions arrive in one place, tied to the pet they’re about. No more missed calls." },
+  { icon: Sparkles, title: "Better-prepared adopters", body: "Adopters read the checklist first, so they arrive with the right documents and questions." },
 ];
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* Nav */}
-      <nav className="absolute inset-x-0 top-0 z-20">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <span className="text-lg font-bold text-white">PawMatch</span>
-          <div className="hidden items-center gap-8 sm:flex">
-            <a
-              href="#gallery"
-              className="text-sm font-medium text-white/90 transition-colors hover:text-white"
-            >
-              Browse Pets
-            </a>
-            <a
-              href="#shelters"
-              className="text-sm font-medium text-white/90 transition-colors hover:text-white"
-            >
-              For Shelters
-            </a>
-          </div>
-          <a
-            href="#cta"
-            className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-amber-600"
-          >
-            Find a Pet
-          </a>
-        </div>
-      </nav>
+    <div id="top" className="min-h-screen overflow-x-clip bg-background">
+      <Nav />
 
       <main>
-        {/* Hero: full-bleed photo */}
-        <section className="relative flex h-[85vh] min-h-[560px] w-full items-end overflow-hidden sm:h-[90vh]">
-          <Image
-            src="/pet-1.jpg"
-            alt="A young dog looking up curiously, available for adoption"
-            fill
-            priority
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
+        <HeroAndGallery />
 
-          <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-14 sm:pb-20">
-            <h1 className="max-w-2xl text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-              Every Pet Deserves a Home.
-            </h1>
-            <p className="mt-4 max-w-lg text-base text-white/85 sm:text-lg">
-              Browse adoptable pets from local shelters and message them
-              directly — no endless phone tag.
-            </p>
-
-            <div className="mt-8 flex w-full max-w-xl items-center gap-2 rounded-full bg-white p-2 shadow-xl shadow-black/20">
-              <Search className="ml-3 h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
-              <input
-                type="text"
-                placeholder="Search by breed or location"
-                aria-label="Search by breed or location"
-                className="w-full min-w-0 truncate bg-transparent px-1 py-2 text-sm text-foreground placeholder:text-muted focus:outline-none sm:text-base"
-              />
-              <button
-                type="button"
-                aria-label="Search"
-                className="flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-amber-600 sm:px-5"
-              >
-                <Search className="h-4 w-4 sm:hidden" aria-hidden="true" />
-                <span className="hidden sm:inline">Search</span>
-              </button>
-            </div>
+        {/* why pawmatch */}
+        <section className="border-t border-line bg-cream/60">
+          <div className={`${wrap} grid gap-12 py-20 sm:py-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16`}>
+            <Reveal>
+              <h2 className={h2}>Adoption without the phone tag</h2>
+              <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">
+                PawMatch puts shelters and adopters in the same conversation, so you can find the right pet without weeks of
+                calls and missed messages.
+              </p>
+            </Reveal>
+            <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+              {benefits.map((b, i) => {
+                const Icon = b.icon;
+                return (
+                  <Reveal as="li" key={b.title} delay={i * 90} className="group">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-accent-deep shadow-sm ring-1 ring-line transition-transform duration-500 ease-out-soft group-hover:-rotate-6 group-hover:scale-110">
+                      <Icon className="h-6 w-6" strokeWidth={1.75} />
+                    </span>
+                    <h3 className="mt-5 font-display text-xl font-semibold">{b.title}</h3>
+                    <p className="mt-2 leading-relaxed text-muted">{b.description}</p>
+                  </Reveal>
+                );
+              })}
+            </ul>
           </div>
         </section>
 
-        {/* Gallery */}
-        <section id="gallery" className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-          <h2 className="text-3xl font-bold text-foreground sm:text-4xl">
-            Meet Some Pets
-          </h2>
-          <p className="mt-3 text-sm text-muted">
-            Example listings — real pets update daily.
-          </p>
+        {/* adoption process */}
+        <section id="process" className="border-t border-line">
+          <div className={`${wrap} py-20 sm:py-28`}>
+            <Reveal className="max-w-2xl">
+              <h2 className={h2}>How adoption works, step by step</h2>
+              <p className="mt-4 text-lg leading-relaxed text-muted">
+                From the first message to the first night at home. Tap a step to see what happens and what to prepare.
+              </p>
+            </Reveal>
+            <AdoptionProcess />
+          </div>
+        </section>
 
-          <div className="mt-10 grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[220px] sm:grid-cols-3 sm:gap-4">
-            {galleryPets.map((pet) => (
-              <div
-                key={pet.name}
-                className={`group relative overflow-hidden rounded-xl bg-black/5 ${pet.className}`}
-              >
-                <Image
-                  src={pet.src}
-                  alt={`${pet.name}, an adoptable pet`}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0" />
-                <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4">
-                  <p className="text-sm font-semibold text-white sm:text-base">
-                    {pet.name} · {pet.age}
-                  </p>
-                </div>
+        {/* for shelters */}
+        <section id="shelters" className="relative overflow-hidden bg-bark text-white">
+          <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-accent/15 blur-3xl" />
+          <div className={`${wrap} relative grid items-center gap-14 py-20 sm:py-28 lg:grid-cols-2 lg:gap-16`}>
+            <div>
+              <Reveal>
+                <h2 className={h2}>For shelters: fewer calls, better matches</h2>
+                <p className="mt-4 max-w-lg text-lg leading-relaxed text-white/75">
+                  Spend less time on the phone and more time with the animals. PawMatch brings adopters to you already
+                  informed.
+                </p>
+              </Reveal>
+              <ul className="mt-10 space-y-7">
+                {shelterPoints.map((p, i) => {
+                  const Icon = p.icon;
+                  return (
+                    <Reveal as="li" key={p.title} delay={i * 100} className="flex gap-4">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-accent">
+                        <Icon className="h-5 w-5" strokeWidth={1.75} />
+                      </span>
+                      <div>
+                        <h3 className="font-display text-lg font-semibold">{p.title}</h3>
+                        <p className="mt-1 leading-relaxed text-white/70">{p.body}</p>
+                      </div>
+                    </Reveal>
+                  );
+                })}
+              </ul>
+              <Reveal delay={300}>
+                <a
+                  href="mailto:hello@pawmatch.example"
+                  className="mt-10 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-foreground transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-amber-400"
+                >
+                  List your shelter
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </Reveal>
+            </div>
+            <Reveal delay={200}>
+              <ShelterInbox />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* final cta */}
+        <section id="cta" className="relative flex min-h-[520px] items-center overflow-hidden">
+          <Image src="/pet-2.jpg" alt="Luna, a pug wrapped in a blanket, waiting to be adopted" fill sizes="100vw" className="object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/20" />
+          <div className={`${wrap} relative z-10 w-full py-20`}>
+            <Reveal className="max-w-xl">
+              <h2 className="font-display text-[clamp(2.2rem,5vw,3.6rem)] font-bold leading-[1.04] tracking-[-0.02em] text-white">
+                Your new best friend is waiting.
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-white/80">
+                Luna has been looking for a warm lap for a while. So have a lot of her friends.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href="#pets"
+                  className="group inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 font-semibold text-foreground transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-amber-400"
+                >
+                  Find a pet
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </a>
+                <a
+                  href="#process"
+                  className="inline-flex items-center rounded-full border border-white/40 px-7 py-3.5 font-semibold text-white transition-colors duration-300 hover:bg-white hover:text-foreground"
+                >
+                  Read the adoption guide
+                </a>
               </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Why PawMatch - typography only */}
-        <section id="shelters" className="border-t border-black/5">
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-            <h2 className="text-3xl font-bold text-foreground sm:text-4xl">
-              Why PawMatch
-            </h2>
-
-            <div className="mt-12 grid grid-cols-1 gap-12 sm:grid-cols-3 sm:gap-0">
-              {benefits.map((benefit, i) => (
-                <div
-                  key={benefit.title}
-                  className={`px-0 sm:px-8 ${
-                    i > 0 ? "sm:border-l sm:border-foreground/10" : ""
-                  }`}
-                >
-                  <h3 className="text-lg font-bold text-foreground">
-                    {benefit.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {benefit.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* How it works - horizontal timeline */}
-        <section className="border-t border-black/5 bg-white/60">
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-            <h2 className="text-3xl font-bold text-foreground sm:text-4xl">
-              Adopt in three steps
-            </h2>
-
-            <div className="mt-16 flex flex-col gap-10 sm:mt-20 sm:flex-row sm:items-start sm:gap-0">
-              {steps.map((step, i) => (
-                <div
-                  key={step.label}
-                  className="relative flex flex-1 flex-row items-center gap-4 sm:flex-col sm:items-center sm:gap-0"
-                >
-                  {/* connecting line */}
-                  {i > 0 && (
-                    <span className="absolute left-4 top-[-1.75rem] h-8 w-px bg-foreground/15 sm:left-[-50%] sm:top-4 sm:h-px sm:w-full" />
-                  )}
-                  <span className="z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-white">
-                    {i + 1}
-                  </span>
-                  <span className="text-base font-semibold text-foreground sm:mt-4">
-                    {step.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Final CTA - photo band */}
-        <section id="cta" className="relative flex min-h-[420px] items-center overflow-hidden">
-          <Image
-            src="/pet-2.jpg"
-            alt="A dog wrapped in a blanket, waiting to be adopted"
-            fill
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-black/60" />
-
-          <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-20 text-center sm:py-24">
-            <h2 className="text-3xl font-bold text-white sm:text-4xl">
-              Your new best friend is waiting
-            </h2>
-            <a
-              href="#gallery"
-              className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-amber-600"
-            >
-              Find a Pet
-              <ArrowRight className="h-4 w-4" />
-            </a>
+            </Reveal>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-black/5">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-2 px-6 py-10 text-center text-sm text-muted">
-          <span className="font-bold text-foreground">PawMatch</span>
-          <span>© 2026 PawMatch.</span>
+      <footer>
+        <div className={`${wrap} grid gap-10 py-14 sm:grid-cols-[1.4fr_1fr_1fr]`}>
+          <div>
+            <Logo dark />
+            <p className="mt-4 max-w-xs leading-relaxed text-muted">Helping shelter pets in Laguna find homes, one message at a time.</p>
+          </div>
+          <div>
+            <p className="font-display font-semibold">Adopt</p>
+            <ul className="mt-3 space-y-2 text-muted">
+              {[
+                ["#pets", "Browse pets"],
+                ["#process", "Adoption process"],
+              ].map(([href, label]) => (
+                <li key={href}>
+                  <a href={href} className="inline-block transition-[color,transform] duration-200 hover:translate-x-1 hover:text-foreground">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="font-display font-semibold">Shelters</p>
+            <ul className="mt-3 space-y-2 text-muted">
+              <li>
+                <a href="#shelters" className="inline-block transition-[color,transform] duration-200 hover:translate-x-1 hover:text-foreground">
+                  For shelters
+                </a>
+              </li>
+              <li>
+                <a href="mailto:hello@pawmatch.example" className="inline-block transition-[color,transform] duration-200 hover:translate-x-1 hover:text-foreground">
+                  List your shelter
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-line">
+          <div className={`${wrap} flex flex-col gap-2 py-6 text-sm text-muted sm:flex-row sm:justify-between`}>
+            <span>© 2026 PawMatch</span>
+            <span>Pets and shelters shown are examples.</span>
+          </div>
         </div>
       </footer>
     </div>

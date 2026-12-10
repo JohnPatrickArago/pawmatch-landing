@@ -2,9 +2,13 @@
 
 :root {
   --background: #fffaf5;
-  --foreground: #171412;
+  --foreground: #1c1612;
   --muted: #6b6258;
   --accent: #f59e0b;
+  --accent-deep: #b45309;
+  --cream: #fdf1e1;
+  --bark: #2b1f17;
+  --line: #eadfd2;
 }
 
 @theme inline {
@@ -12,16 +16,111 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-cream: var(--cream);
+  --color-bark: var(--bark);
+  --color-line: var(--line);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-gabarito);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: #fde3b0;
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Hero photo drifts in slowly */
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.hero-zoom {
+  animation: slow-zoom 9s var(--ease-out-soft) both;
+}
+
+/* Words of a headline rise in one after another */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
+.rise {
+  animation: rise 0.9s var(--ease-out-soft) both;
+}
+
+/* The example profile card floats gently */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Heart pops when you save a pet */
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.pop {
+  animation: pop 0.45s var(--ease-out-soft);
+}
+
+/* Gallery cards settle in after a filter change */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+.settle {
+  animation: settle 0.6s var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-zoom,
+  .rise,
+  .float,
+  .pop,
+  .settle {
+    animation: none;
+  }
 }
